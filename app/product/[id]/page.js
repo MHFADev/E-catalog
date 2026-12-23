@@ -23,9 +23,10 @@ import {
 // - priceUnit sudah "Rp..." / "Harga..." / "Hubungi..." -> pakai apa adanya
 // - priceUnit cuma satuan ("/ ikat", "per porsi") -> gabung dengan price
 function priceLabel(product) {
-  return /^(Rp|Harga|Hubungi)/.test(product.priceUnit)
-    ? product.priceUnit
-    : `Rp${product.price.toLocaleString("id-ID")} ${product.priceUnit}`;
+  const unit = (product.priceUnit || "").trim();
+  if (/^(Rp|Harga|Hubungi)/.test(unit)) return unit;
+  const price = `Rp${product.price.toLocaleString("id-ID")}`;
+  return unit ? `${price} ${unit}` : price;
 }
 
 // ===== Rata-rata rating dari daftar komentar =====
