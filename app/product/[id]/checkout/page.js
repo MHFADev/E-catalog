@@ -3,7 +3,7 @@ import Link from "next/link";
 import Icon from "@/components/common/Icon";
 import CheckoutForm from "@/components/checkout/CheckoutForm";
 import WhatsAppOrderForm from "@/components/checkout/WhatsAppOrderForm";
-import { getProducts, getSellers } from "@/lib/catalog";
+import { getProducts, getSellers, resolveSeller } from "@/lib/catalog";
 import { getSellerPaymentMethods } from "@/lib/paymentMethods";
 import { getCurrentProfile } from "@/lib/profile";
 import { createClient } from "@/lib/supabase/server";
@@ -18,7 +18,7 @@ export default async function CheckoutPage({ params, searchParams }) {
   const product = products.find((p) => p.id === id);
   if (!product) notFound();
 
-  const seller = sellers.find((s) => s.id === product.sellerId);
+  const seller = resolveSeller(product, sellers);
   const methods = await getSellerPaymentMethods(seller?.id);
 
   const [profile, { data: { user } }] = await Promise.all([

@@ -1,9 +1,13 @@
-import { getProducts, getArticles } from "@/lib/catalog";
+import { getProducts, getArticles, getCategories } from "@/lib/catalog";
 import { getSiteUrl } from "@/lib/siteUrl";
 
 export default async function sitemap() {
   const siteUrl = getSiteUrl();
-  const [products, articles] = await Promise.all([getProducts(), getArticles()]);
+  const [products, articles, categories] = await Promise.all([
+    getProducts(),
+    getArticles(),
+    getCategories(),
+  ]);
   const now = new Date();
 
   const staticPages = ["", "/catalog", "/artikel", "/gabung", "/about"].map((path) => ({
@@ -11,6 +15,13 @@ export default async function sitemap() {
     lastModified: now,
     changeFrequency: path === "" || path === "/catalog" ? "daily" : "weekly",
     priority: path === "" ? 1 : 0.8,
+  }));
+
+  const categoryPages = categories.map((category) => ({
+    url: `${siteUrl}/kategori/${category.id}`,
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority: 0.8,
   }));
 
   const productPages = products.map((product) => ({
@@ -27,5 +38,5 @@ export default async function sitemap() {
     priority: 0.7,
   }));
 
-  return [...staticPages, ...productPages, ...articlePages];
+  return [...staticPages, ...categoryPages, ...productPages, ...articlePages];
 }

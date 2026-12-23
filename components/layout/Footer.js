@@ -137,7 +137,7 @@ export default function Footer() {
                 <span className="w-8 h-8 rounded-full bg-clay/10 text-clay-deep flex items-center justify-center shrink-0">
                   <Icon name="mapPin" size={14} />
                 </span>
-                Jl. Kemayoran, Jakarta Pusat
+                Kemayoran, Ciangsana, Gunung Putri, Kabupaten Bogor
               </div>
             </div>
 

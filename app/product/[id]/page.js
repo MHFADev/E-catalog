@@ -16,6 +16,7 @@ import {
   getSellers,
   getCategories,
   getReviews,
+  resolveSeller,
 } from "@/lib/catalog";
 
 // ===== Harga produk: data pakai format campuran, rapikan di sini =====
@@ -43,7 +44,11 @@ function embedUrl(url) {
 
 export async function generateMetadata({ params }) {
   const { id } = await params;
-  const products = await getProducts();
+  const [products, sellers, categories] = await Promise.all([
+    getProducts(),
+    getSellers(),
+    getCategories(),
+  ]);
   const product = products.find((item) => item.id === id);
 
   if (!product) {
@@ -53,9 +58,15 @@ export async function generateMetadata({ params }) {
     };
   }
 
-  const description = product.description
-    ? product.description.slice(0, 155)
-    : `Temukan ${product.name} dari UMKM Kemayoran dan hubungi toko langsung untuk informasi pemesanan.`;
+  const seller = sellers.find((s) => s.id === product.sellerId);
+  const category = categories.find((c) => c.id === product.categoryId);
+  const categoryName = category?.name || "Produk Lokal";
+  const sellerName = seller?.name || "UMKM Kemayoran";
+  const rawDesc = (product.description || "").replace(/\s+/g, " ").trim();
+  const descPart = rawDesc
+    ? rawDesc.slice(0, 90).replace(/\s+\S*$/, "")
+    : `Produk ${categoryName.toLowerCase()} dari ${sellerName}`;
+  const description = `${product.name} — ${descPart}. Dijual oleh ${sellerName} di Kemayoran, Gunung Putri, Bogor. Pesan langsung via WhatsApp di Katalog UMKM Kemayoran.`;
   const configuredOrigin =
     process.env.NEXT_PUBLIC_SITE_URL ||
     process.env.VERCEL_PROJECT_PRODUCTION_URL ||
@@ -82,8 +93,20 @@ export async function generateMetadata({ params }) {
   };
 
   return {
-    title: product.name,
+    title: {
+      absolute: `Jual ${product.name} — ${categoryName} UMKM Kemayoran, Gunung Putri Bogor`,
+    },
     description,
+    keywords: [
+      product.name,
+      `jual ${product.name.toLowerCase()}`,
+      `${categoryName} Kemayoran`,
+      `${categoryName} Gunung Putri`,
+      "UMKM Kemayoran",
+      "UMKM Gunung Putri",
+      "produk lokal Bogor",
+      ...((product.tags || []).slice(0, 5)),
+    ],
     alternates: { canonical: productUrl },
     openGraph: {
       type: "website",
@@ -114,9 +137,9 @@ export default async function ProductDetailPage({ params }) {
     getReviews(id),
   ]);
   const product = products.find((p) => p.id === id);
-  const seller = product
-    ? sellers.find((s) => s.id === product.sellerId)
-    : null;
+  // resolveSeller tidak pernah null: produk tanpa penjual di database
+  // memakai penjual cadangan (admin) agar halaman tidak crash.
+  const seller = resolveSeller(product, sellers);
   const category = product
     ? categories.find((c) => c.id === product.categoryId)
     : null;
@@ -178,7 +201,7 @@ export default async function ProductDetailPage({ params }) {
     image: product.images?.length ? product.images : [`${siteUrl}/icon.png`],
     category: category?.name,
     brand: { "@type": "Brand", name: seller?.name || "UMKM Kemayoran" },
-    ...(showPrice
+    ...(showPrice && product.price != null
       ? {
           offers: {
             "@type": "Offer",
@@ -205,11 +228,28 @@ export default async function ProductDetailPage({ params }) {
       : {}),
   };
 
+  const breadcrumbStructuredData = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Beranda", item: `${siteUrl}/` },
+      { "@type": "ListItem", position: 2, name: "Katalog", item: `${siteUrl}/catalog` },
+      ...(category
+        ? [{ "@type": "ListItem", position: 3, name: category.name, item: `${siteUrl}/kategori/${category.id}` }]
+        : []),
+      { "@type": "ListItem", position: category ? 4 : 3, name: product.name, item: productUrl },
+    ],
+  };
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productStructuredData) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbStructuredData) }}
       />
     <div className="min-h-screen bg-[var(--carrom-white)] pb-24 md:pb-0">
       <div className="max-w-7xl mx-auto px-4 md:px-6 py-5 md:py-10">
@@ -228,7 +268,12 @@ export default async function ProductDetailPage({ params }) {
           {category && (
             <>
               <span className="shrink-0">/</span>
-              <span className="text-noir-soft truncate">{category.name}</span>
+              <Link
+                href={`/kategori/${category.id}`}
+                className="hover:text-forest transition-colors truncate"
+              >
+                {category.name}
+              </Link>
             </>
           )}
         </nav>

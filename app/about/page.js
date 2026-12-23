@@ -1,5 +1,23 @@
 ﻿import Link from "next/link";
 import Icon from "@/components/common/Icon";
+import { getSiteUrl } from "@/lib/siteUrl";
+
+const siteUrl = getSiteUrl();
+
+export const metadata = {
+  title: "Tentang UMKM Kemayoran — Katalog Digital Gunung Putri, Bogor",
+  description:
+    "UMKM Kemayoran adalah inisiatif katalog digital yang menghubungkan pelaku UMKM Kemayoran, Kecamatan Gunung Putri, Kabupaten Bogor dengan pembeli. Jelajahi produk lokal dan hubungi penjual langsung via WhatsApp.",
+  alternates: { canonical: `${siteUrl}/about` },
+  openGraph: {
+    type: "website",
+    url: `${siteUrl}/about`,
+    title: "Tentang UMKM Kemayoran",
+    description:
+      "Inisiatif katalog digital produk UMKM Kemayoran, Gunung Putri, Bogor — etalase online usaha lokal yang mudah dicari dan langsung terhubung ke WhatsApp penjual.",
+    images: [{ url: `${siteUrl}/icon.png`, alt: "UMKM Kemayoran" }],
+  },
+};
 
 export default function AboutPage() {
   return (
@@ -21,10 +39,12 @@ export default function AboutPage() {
           </h2>
           <div className="text-base leading-relaxed text-cool-gray space-y-4">
             <p>
-              Kemayoran â€” wilayah administratif Kecamatan Gunung Putri,
-              Kabupaten Bogor â€” memiliki banyak pelaku UMKM yang produknya belum
+              Kemayoran — wilayah administratif Kecamatan Gunung Putri,
+              Kabupaten Bogor — memiliki banyak pelaku UMKM yang produknya belum
               terpusat dalam satu platform digital yang mudah diakses calon
-              pembeli.
+              pembeli. Kemayoran di sini adalah wilayah Kemayoran di Ciangsana,
+              Kecamatan Gunung Putri, Kabupaten Bogor — bukan Kemayoran,
+              Jakarta Pusat.
             </p>
             <p>
               <strong>E-Catalog UMKM Kemayoran</strong> hadir sebagai solusi

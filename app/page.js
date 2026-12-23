@@ -199,7 +199,7 @@ export default async function HomePage() {
               return (
                 <Link
                   key={cat.id}
-                  href={`/catalog?category=${cat.id}`}
+                  href={`/kategori/${cat.id}`}
                   className="group flex flex-col items-center gap-2.5 md:gap-3 text-center"
                 >
                   <span className="relative flex h-20 w-20 items-center justify-center transition-transform duration-300 group-hover:-translate-y-1 group-hover:rotate-2 md:h-28 md:w-28">
@@ -468,6 +468,118 @@ export default async function HomePage() {
                   name: s.name,
                 }))}
             />
+          </div>
+        </div>
+      </section>
+
+      {/* ===== FAQ (SEO & AI search) ===== */}
+      <section className="py-12 md:py-20 bg-cream">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              mainEntity: [
+                {
+                  "@type": "Question",
+                  name: "Apa itu UMKM Kemayoran?",
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: "UMKM Kemayoran adalah katalog digital resmi produk usaha lokal dari Kemayoran, Ciangsana, Kecamatan Gunung Putri, Kabupaten Bogor. Katalog ini menampilkan 30+ UMKM terverifikasi dengan 60+ produk — kuliner, camilan, frozen food, hampers, sembako, hingga kerajinan — dan menghubungkan pembeli langsung ke penjual melalui WhatsApp.",
+                  },
+                },
+                {
+                  "@type": "Question",
+                  name: "Di mana lokasi UMKM Kemayoran?",
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: "UMKM Kemayoran berada di wilayah Kemayoran, Ciangsana, Kecamatan Gunung Putri, Kabupaten Bogor, Jawa Barat — bukan Kemayoran, Jakarta Pusat. Katalog ini melayani pembeli dari Gunung Putri, Ciangsana, Bojong Kulur, Nagrak, Wanaherang, Cileungsi, Citeureup, dan sekitarnya.",
+                  },
+                },
+                {
+                  "@type": "Question",
+                  name: "Bagaimana cara membeli produk di Katalog UMKM Kemayoran?",
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: "Pilih produk di katalog, buka halaman detailnya, lalu klik tombol Pesan via WhatsApp atau Beli Sekarang. Anda akan terhubung langsung dengan penjual untuk menanyakan stok, harga, dan pembayaran — tanpa perantara dan tanpa biaya tambahan dari platform.",
+                  },
+                },
+                {
+                  "@type": "Question",
+                  name: "Produk apa saja yang dijual di UMKM Kemayoran?",
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: "Kategori produk di UMKM Kemayoran meliputi Kuliner, Masakan Siap Saji, Camilan & Minuman, Frozen Food, Makanan & Hampers, Sembako & Rumah Tangga, serta Fesyen & Aksesoris dan kerajinan tangan dari warga Kemayoran, Gunung Putri, Bogor.",
+                  },
+                },
+                {
+                  "@type": "Question",
+                  name: "Bagaimana cara bergabung sebagai UMKM di katalog ini?",
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: "Pelaku usaha di Kemayoran dan sekitar Gunung Putri dapat bergabung secara gratis melalui halaman Gabung di situs ini. Syaratnya memiliki nomor WhatsApp aktif dan produk yang siap dipasarkan. Setelah disetujui admin, produk Anda tampil di katalog dan peta lokasi UMKM.",
+                  },
+                },
+                {
+                  "@type": "Question",
+                  name: "Apakah bisa memesan hampers atau pesanan acara dari UMKM Kemayoran?",
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: "Bisa. Lihat kategori Makanan & Hampers untuk pilihan bingkisan dan paket acara dari UMKM Kemayoran, lalu hubungi penjual melalui WhatsApp untuk jumlah, isi paket, dan jadwal pengiriman.",
+                  },
+                },
+              ],
+            }),
+          }}
+        />
+        <div className="max-w-4xl mx-auto px-4 md:px-6 scroll-reveal">
+          <div className="text-center mb-8 md:mb-10">
+            <h2 className="text-xl md:text-3xl lg:text-4xl font-bold tracking-tight">
+              Sering <span className="text-forest">Ditanyakan</span>
+            </h2>
+            <p className="text-xs md:text-sm text-warm-gray mt-2">
+              Tentang katalog digital UMKM Kemayoran, Gunung Putri, Bogor
+            </p>
+          </div>
+          <div className="flex flex-col gap-3">
+            {[
+              {
+                q: "Apa itu UMKM Kemayoran?",
+                a: "Katalog digital produk usaha lokal Kemayoran, Ciangsana, Kecamatan Gunung Putri, Kabupaten Bogor. Ada 30+ UMKM terverifikasi dengan 60+ produk yang bisa dipesan langsung ke penjual via WhatsApp.",
+              },
+              {
+                q: "Di mana lokasi UMKM Kemayoran?",
+                a: "Kemayoran, Ciangsana, Kecamatan Gunung Putri, Kabupaten Bogor, Jawa Barat — bukan Kemayoran, Jakarta Pusat. Melayani juga pembeli dari Bojong Kulur, Nagrak, Wanaherang, Cileungsi, Citeureup, dan sekitarnya.",
+              },
+              {
+                q: "Bagaimana cara membeli produk di katalog ini?",
+                a: "Buka halaman produk, klik Pesan via WhatsApp atau Beli Sekarang, lalu selesaikan pesanan langsung dengan penjual. Tanpa perantara dan tanpa biaya tambahan dari platform.",
+              },
+              {
+                q: "Produk apa saja yang tersedia?",
+                a: "Kuliner, masakan siap saji, camilan & minuman, frozen food, makanan & hampers, sembako & kebutuhan rumah tangga, serta fesyen & aksesoris dan kerajinan warga lokal.",
+              },
+              {
+                q: "Bagaimana cara bergabung sebagai UMKM?",
+                a: "Gratis melalui halaman Gabung. Syaratnya nomor WhatsApp aktif dan produk siap dipasarkan. Setelah disetujui admin, produk Anda tampil di katalog dan peta lokasi.",
+              },
+              {
+                q: "Apakah bisa memesan hampers untuk acara?",
+                a: "Bisa — cek kategori Makanan & Hampers, lalu chat penjual via WhatsApp untuk jumlah, isi paket, dan jadwal pengiriman.",
+              },
+            ].map((item) => (
+              <details
+                key={item.q}
+                className="group bg-white rounded-2xl border border-cream-warm px-5 py-4"
+              >
+                <summary className="cursor-pointer list-none flex items-center justify-between gap-3 text-sm md:text-base font-semibold text-noir">
+                  {item.q}
+                  <Icon name="chevronDown" size={16} className="shrink-0 text-forest transition-transform group-open:rotate-180" />
+                </summary>
+                <p className="mt-2 text-xs md:text-sm leading-relaxed text-cool-gray">{item.a}</p>
+              </details>
+            ))}
           </div>
         </div>
       </section>
