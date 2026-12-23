@@ -62,13 +62,17 @@ export default function MultiPinMap({ markers, center, zoom = 13 }) {
       }).addTo(map)
       // Kontainer bisa masih 0px saat Leaflet init (lazy viewport):
       // paksa hitung ulang ukuran + kunci view ke wilayah layanan.
-      requestAnimationFrame(() => {
-        map.invalidateSize()
-        map.setView(center, zoom)
-      })
       const valid = (markers || []).filter(
         (m) => Number.isFinite(m.lat) && Number.isFinite(m.lng),
       )
+      requestAnimationFrame(() => {
+        map.invalidateSize()
+        if (valid.length > 1) {
+          map.fitBounds(valid.map((m) => [m.lat, m.lng]), { padding: [36, 36] })
+        } else {
+          map.setView(center, zoom)
+        }
+      })
       if (valid.length) {
         valid.forEach((m) => {
           L.marker([m.lat, m.lng]).addTo(map).bindPopup(m.name)
