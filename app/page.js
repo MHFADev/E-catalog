@@ -109,13 +109,18 @@ export default async function HomePage() {
       {/* ===== HERO: Etalase & Discoverability Utama dengan Banner Terintegrasi ===== */}
       <section className="home-hero relative overflow-hidden border-b border-hutan/10">
         <HeroWallpaper
-          items={[
-            ...enriched.filter((p) => p.images?.[0]).slice(0, 14).map((p) => ({ image: p.images[0], title: p.name })),
-            { image: "/image-header/1.webp", title: "UMKM Kemayoran" },
-            { image: "/image-header/2.webp", title: "UMKM Kemayoran" },
-            { image: "/image-header/3.webp", title: "UMKM Kemayoran" },
-            { image: "/image-header/4.webp", title: "UMKM Kemayoran" },
-          ]}
+          items={(() => {
+            // Wallpaper hero memakai foto SEMUA produk (satu foto pertama
+            // per produk, tanpa duplikat). Foto header hanya cadangan
+            // kalau katalog sedang kosong.
+            const seen = new Set();
+            const productTiles = enriched
+              .filter((p) => p.images?.[0] && !seen.has(p.images[0]) && seen.add(p.images[0]))
+              .map((p) => ({ image: p.images[0], title: p.name }));
+            return productTiles.length
+              ? productTiles
+              : [1, 2, 3, 4].map((n) => ({ image: `/image-header/${n}.webp`, title: "UMKM Kemayoran" }));
+          })()}
         />
         <div className="relative z-10 mx-auto max-w-7xl px-4 py-9 sm:py-12 md:px-6 lg:py-14">
           <div className="grid items-center gap-9 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12 xl:gap-16">
