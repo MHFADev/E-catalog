@@ -60,9 +60,24 @@ export default function MultiPinMap({ markers, center, zoom = 13 }) {
         attribution: '&copy; <a href="https://openstreetmap.org/copyright">OSM</a>',
         maxZoom: 19,
       }).addTo(map)
-      markers.forEach((m) => {
-        L.marker([m.lat, m.lng]).addTo(map).bindPopup(m.name)
-      })
+      const valid = (markers || []).filter(
+        (m) => Number.isFinite(m.lat) && Number.isFinite(m.lng),
+      )
+      if (valid.length) {
+        valid.forEach((m) => {
+          L.marker([m.lat, m.lng]).addTo(map).bindPopup(m.name)
+        })
+        if (valid.length > 1) {
+          map.fitBounds(valid.map((m) => [m.lat, m.lng]), { padding: [36, 36] })
+        }
+      } else {
+        // Belum ada toko yang memasang titik: tandai wilayah layanannya saja,
+        // jangan tampilkan peta kosong yang terlihat rusak.
+        L.marker(center)
+          .addTo(map)
+          .bindPopup('Kemayoran, Ciangsana, Gunung Putri, Bogor')
+        L.circle(center, { radius: 1600, color: '#2e7d4f', weight: 1.5, fillOpacity: 0.08 }).addTo(map)
+      }
     }).catch(console.error)
 
     return () => {

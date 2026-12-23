@@ -51,7 +51,7 @@ export default function ProductCard({ product, category }) {
       <div className="product-card__media relative aspect-square overflow-hidden">
         <img src={productImg} alt={product.name} className={`h-full w-full transition-transform duration-500 group-hover:scale-105 ${hasProductImage ? "object-cover" : "object-contain p-4 md:p-6"}`} onError={() => setImgError(true)} />
         {category?.name && (
-          <span className="product-card__label absolute top-2 left-2 md:top-3 md:left-3 px-2.5 py-1 text-[9px] md:text-[11px] font-bold rounded-lg uppercase tracking-wide shadow-sm">
+          <span className="product-card__label absolute top-2 left-2 md:top-3 md:left-3 max-w-[58%] truncate px-2.5 py-1 text-[9px] md:text-[11px] font-bold rounded-lg uppercase tracking-wide shadow-sm">
             {category.name}
           </span>
         )}

@@ -4,6 +4,7 @@ import Icon from "@/components/common/Icon";
 import EmptyState from "@/components/common/EmptyState";
 import CategoryVisualIcon from "@/components/category/CategoryVisualIcon";
 import HeroShowcase from "@/components/home/HeroShowcase";
+import HeroWallpaper from "@/components/home/HeroWallpaper";
 import HeroSearch from "@/components/home/HeroSearch";
 import ScrollRevealObserver from "@/components/home/ScrollRevealObserver";
 
@@ -106,8 +107,17 @@ export default async function HomePage() {
     <>
       <ScrollRevealObserver />
       {/* ===== HERO: Etalase & Discoverability Utama dengan Banner Terintegrasi ===== */}
-      <section className="home-hero border-b border-hutan/10">
-        <div className="mx-auto max-w-7xl px-4 py-9 sm:py-12 md:px-6 lg:py-14">
+      <section className="home-hero relative overflow-hidden border-b border-hutan/10">
+        <HeroWallpaper
+          items={[
+            ...enriched.filter((p) => p.images?.[0]).slice(0, 14).map((p) => ({ image: p.images[0], title: p.name })),
+            { image: "/image-header/1.webp", title: "UMKM Kemayoran" },
+            { image: "/image-header/2.webp", title: "UMKM Kemayoran" },
+            { image: "/image-header/3.webp", title: "UMKM Kemayoran" },
+            { image: "/image-header/4.webp", title: "UMKM Kemayoran" },
+          ]}
+        />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 py-9 sm:py-12 md:px-6 lg:py-14">
           <div className="grid items-center gap-9 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12 xl:gap-16">
             <div className="min-w-0">
               <p className="section-kicker">Katalog resmi UMKM Kemayoran</p>
@@ -126,7 +136,7 @@ export default async function HomePage() {
               {/* Popular tags shortcut */}
               <div className="mt-3 flex flex-wrap items-center gap-1.5 text-xs text-warm-gray">
                 <span className="mr-0.5 font-semibold text-noir-soft">Coba cari:</span>
-                {["Kuliner", "Kue Kering", "Batik Betawi", "Kopi", "Kerajinan"].map((tag) => (
+                {["Ayam Geprek", "Seblak", "Nasi", "Kue", "Minuman"].map((tag) => (
                   <Link
                     key={tag}
                     href={`/catalog?search=${encodeURIComponent(tag.toLowerCase())}`}
@@ -192,7 +202,7 @@ export default async function HomePage() {
             </Link>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 md:gap-4">
-            {categories.map((cat, i) => {
+            {categories.filter((cat) => productsData.some((p) => p.categoryId === cat.id)).map((cat, i) => {
               const count = productsData.filter(
                 (p) => p.categoryId === cat.id,
               ).length;
@@ -453,8 +463,8 @@ export default async function HomePage() {
             Peta <span className="text-forest">Lokasi UMKM</span>
           </h2>
           <p className="text-xs md:text-sm text-warm-gray text-center mb-8 md:mb-12 max-w-md mx-auto">
-            Semua toko UMKM Kemayoran terpasang di peta. Klik pin untuk melihat
-            nama toko, lalu kunjungi detailnya.
+            Wilayah layanan UMKM Kemayoran di Ciangsana, Gunung Putri, Bogor.
+            Pin toko tampil untuk usaha yang sudah memasang titik lokasinya.
           </p>
           <div className="rounded-2xl md:rounded-3xl overflow-hidden border border-cream-warm shadow-lg h-[300px] md:h-[450px]">
             <MultiPinMap

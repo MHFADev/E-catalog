@@ -32,7 +32,7 @@ export default async function ArtikelPage() {
             UMKM Kemayoran
           </span>
           <h1 className="text-3xl md:text-5xl font-bold tracking-tighter mb-2">
-            <span className="text-forest">Artikel</span> &amp; Cerita
+            <span className="text-forest">Artikel</span>{" "}&amp; Cerita
           </h1>
           <p className="text-sm md:text-base text-warm-gray max-w-xl mx-auto">
             Belum ada artikel yang dipublikasikan.
@@ -49,7 +49,7 @@ export default async function ArtikelPage() {
           UMKM Kemayoran
         </span>
         <h1 className="text-3xl md:text-5xl font-bold tracking-tighter mb-2">
-          <span className="text-forest">Artikel</span> &amp; Cerita
+          <span className="text-forest">Artikel</span>{" "}&amp; Cerita
         </h1>
         <p className="text-sm md:text-base text-warm-gray max-w-xl mx-auto">
           Berita, cerita sukses, dan informasi terbaru seputar UMKM Kemayoran.

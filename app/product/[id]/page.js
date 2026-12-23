@@ -350,7 +350,7 @@ export default async function ProductDetailPage({ params }) {
                   size={14}
                   className="text-forest shrink-0"
                 />
-                Hubungi penjual untuk informasi harga &amp; pembayaran
+                {showPrice ? "Konfirmasi stok & pembayaran langsung ke penjual" : "Hubungi penjual untuk informasi harga & pembayaran"}
               </div>
 
               {/* Rating + lokasi toko */}
@@ -361,11 +361,15 @@ export default async function ProductDetailPage({ params }) {
                   </span>
                   <span className="w-1 h-1 rounded-full bg-muted shrink-0" />
                   <span>{productReviews.length} komentar</span>
-                  <span className="w-1 h-1 rounded-full bg-muted shrink-0" />
-                  <span className="flex items-center gap-1 truncate">
-                    <Icon name="mapPin" size={14} className="shrink-0" />
-                    <span className="truncate">{seller.address}</span>
-                  </span>
+                  {seller.address && (
+                    <>
+                      <span className="w-1 h-1 rounded-full bg-muted shrink-0" />
+                      <span className="flex items-center gap-1 truncate">
+                        <Icon name="mapPin" size={14} className="shrink-0" />
+                        <span className="truncate">{seller.address}</span>
+                      </span>
+                    </>
+                  )}
                 </div>
               )}
 

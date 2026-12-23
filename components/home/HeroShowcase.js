@@ -6,12 +6,24 @@ import Link from "next/link";
 import Icon from "@/components/common/Icon";
 import VideoEmbed from "@/components/common/VideoEmbed";
 
+/*
+ * Hero media card — pola ditiru dari komponen library web:
+ * Tabbed Carousel Banner (shadcn.io) + carousel shadcn/Embla.
+ * Satu permukaan media full-bleed, tab segmented kaca melayang,
+ * panah melayang, indikator segmen, teks di gradasi bawah.
+ */
+
 const AUTO_SLIDE_INTERVAL = 5500;
 const SWIPE_THRESHOLD = 40;
 
 const DEFAULT_SLIDES = [
   { id: "default-1", imageUrl: "/image-header/1.webp", title: "Katalog resmi produk dan kuliner UMKM Kemayoran", subtitle: "Pilihan warga minggu ini", link: "/catalog" },
   { id: "default-2", imageUrl: "/image-header/2.webp", title: "Temukan karya lokal, dukung usaha sekitar", subtitle: "Transaksi langsung via WhatsApp", link: "/catalog" },
+];
+
+const MODES = [
+  { id: "banner", label: "Banner" },
+  { id: "video", label: "Video" },
 ];
 
 export default function HeroShowcase({ banners = [], sellerVideos = [] }) {
@@ -38,6 +50,7 @@ export default function HeroShowcase({ banners = [], sellerVideos = [] }) {
 
   useEffect(() => {
     if (mode !== "banner" || total <= 1 || isPaused) return undefined;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
     const timer = setInterval(() => setCurrentIndex((index) => (index + 1) % total), AUTO_SLIDE_INTERVAL);
     return () => clearInterval(timer);
   }, [mode, total, isPaused]);
@@ -46,7 +59,7 @@ export default function HeroShowcase({ banners = [], sellerVideos = [] }) {
   const handleTouchStart = (event) => { setTouchStart(event.touches[0].clientX); setIsPaused(true); };
   const handleTouchEnd = (event) => {
     setIsPaused(false);
-    if (touchStart === null) return;
+    if (touchStart === null || mode !== "banner") return;
     const difference = touchStart - event.changedTouches[0].clientX;
     if (Math.abs(difference) > SWIPE_THRESHOLD) moveSlide(difference > 0 ? 1 : -1);
     setTouchStart(null);
@@ -66,79 +79,113 @@ export default function HeroShowcase({ banners = [], sellerVideos = [] }) {
     setIsVideoMuted(video.muted);
   };
 
+  const controlButton =
+    "grid size-9 shrink-0 place-items-center rounded-full border border-white/25 bg-hutan-dark/45 text-white backdrop-blur-md transition-colors hover:bg-white hover:text-hutan focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+
   return (
     <div
-      className="hero-showcase-container relative overflow-hidden rounded-2xl border border-hutan/15 bg-hutan shadow-[0_18px_45px_rgba(18,63,43,0.16)] sm:rounded-3xl"
+      className="hero-showcase-container relative overflow-hidden rounded-[1.75rem] bg-hutan shadow-[0_24px_55px_-18px_rgba(18,63,43,0.45)] ring-1 ring-hutan/15 sm:rounded-[2rem]"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
+      onFocus={() => setIsPaused(true)}
+      onBlur={() => setIsPaused(false)}
     >
-      <div className="relative z-20 flex items-center justify-between border-b border-white/15 bg-hutan px-4 py-3 sm:px-5">
-        <div className="flex items-center gap-2">
-          <span className="size-2 rounded-full bg-forest-bright" aria-hidden="true" />
-          <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-white/80 sm:text-[11px]">
+      <div
+        className="relative aspect-[4/3] min-h-[360px] w-full overflow-hidden sm:aspect-[16/11] sm:min-h-[410px]"
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+      >
+        <div
+          role="tabpanel"
+          aria-label="Banner info dan promo"
+          aria-hidden={mode !== "banner"}
+          className={`absolute inset-0 transition-opacity duration-500 ${mode === "banner" ? "z-10 opacity-100" : "pointer-events-none opacity-0"}`}
+        >
+          {slides.map((slide, index) => (
+            <div key={slide.id} className={`absolute inset-0 transition-opacity duration-700 ${index === currentIndex ? "z-10 opacity-100" : "pointer-events-none opacity-0"}`}>
+              <Image src={slide.imageUrl} alt={slide.title} fill priority={index === 0} sizes="(max-width: 1024px) 100vw, 50vw" className="hero-cinematic-image object-cover" />
+            </div>
+          ))}
+          <div className="absolute inset-0 z-10 bg-gradient-to-t from-hutan-dark/90 via-hutan-dark/10 to-hutan-dark/25" />
+        </div>
+
+        <div
+          role="tabpanel"
+          aria-label="Video profil UMKM"
+          aria-hidden={mode !== "video"}
+          className={`absolute inset-0 bg-hutan-dark transition-opacity duration-500 ${mode === "video" ? "z-10 opacity-100" : "pointer-events-none opacity-0"}`}
+        >
+          {mode === "video" && (featuredVideo ? (
+            <VideoEmbed url={featuredVideo} title="Video profil UMKM Kemayoran" className="h-full w-full rounded-none border-0 [&>iframe]:h-full [&>iframe]:object-cover" />
+          ) : (
+            <video ref={videoRef} autoPlay muted={isVideoMuted} loop playsInline preload="none" poster="/image-header/1.webp" className="absolute inset-0 h-full w-full object-cover" aria-label="Video profil UMKM Kemayoran"><source src="/hero-video.mp4" type="video/mp4" /></video>
+          ))}
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-hutan-dark/90 via-transparent to-hutan-dark/25" />
+        </div>
+
+        <div className="absolute inset-x-4 top-4 z-30 flex items-center justify-between gap-3 sm:inset-x-5 sm:top-5">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-hutan-dark/45 py-1.5 pl-3 pr-3.5 text-[10px] font-bold uppercase tracking-[0.16em] text-white/90 backdrop-blur-md sm:text-[11px]">
+            <span className="size-1.5 rounded-full bg-forest-bright" aria-hidden="true" />
             {mode === "banner" ? "Info & promo" : "Video UMKM"}
           </span>
-        </div>
-        <div className="flex items-center gap-1 rounded-lg bg-white/10 p-1">
-          <button type="button" onClick={() => setMode("banner")} aria-pressed={mode === "banner"} className={`rounded-md px-3 py-1.5 text-[10px] font-bold transition-colors ${mode === "banner" ? "bg-white text-hutan" : "text-white/65 hover:text-white"}`}>
-            Banner
-          </button>
-          <button type="button" onClick={() => setMode("video")} aria-pressed={mode === "video"} className={`rounded-md px-3 py-1.5 text-[10px] font-bold transition-colors ${mode === "video" ? "bg-forest-bright text-hutan-dark" : "text-white/65 hover:text-white"}`}>
-            Video
-          </button>
-        </div>
-      </div>
-
-      <div className="relative aspect-[4/3] min-h-[360px] w-full overflow-hidden sm:aspect-[16/11] sm:min-h-[410px]" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
-        {mode === "banner" ? (
-          <div className="absolute inset-0">
-            {slides.map((slide, index) => (
-              <div key={slide.id} className={`absolute inset-0 transition-opacity duration-500 ${index === currentIndex ? "z-10 opacity-100" : "pointer-events-none opacity-0"}`}>
-                <Image src={slide.imageUrl} alt={slide.title} fill priority={index === 0} sizes="(max-width: 1024px) 100vw, 50vw" className="hero-cinematic-image object-cover" />
-                <div className="absolute inset-0 bg-gradient-to-t from-hutan-dark/90 via-hutan-dark/15 to-hutan-dark/10" />
-              </div>
+          <div role="tablist" aria-label="Pilih tampilan etalase" className="flex items-center gap-0.5 rounded-full border border-white/20 bg-hutan-dark/45 p-1 backdrop-blur-md">
+            {MODES.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                role="tab"
+                aria-selected={mode === item.id}
+                onClick={() => setMode(item.id)}
+                className={`rounded-full px-3.5 py-1.5 text-[11px] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-white ${mode === item.id ? "bg-white text-hutan" : "text-white/70 hover:text-white"}`}
+              >
+                {item.label}
+              </button>
             ))}
+          </div>
+        </div>
 
-            <div className="absolute inset-x-4 bottom-5 z-20 max-w-[31rem] sm:inset-x-6 sm:bottom-6">
-              <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.18em] text-forest-bright">{currentSlide.subtitle}</p>
-              <h2 className="max-w-xl text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-3xl">{currentSlide.title}</h2>
+        <div className="absolute inset-x-4 bottom-5 z-30 flex items-end justify-between gap-4 sm:inset-x-6 sm:bottom-6">
+          {mode === "banner" ? (
+            <div className="min-w-0 max-w-[30rem]">
+              <p className="mb-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-forest-bright">{currentSlide.subtitle}</p>
+              <h2 className="text-[1.35rem] font-extrabold leading-[1.15] tracking-tight text-white sm:text-3xl">{currentSlide.title}</h2>
               {currentSlide.link && (
-                <Link href={currentSlide.link} className="mt-4 inline-flex items-center gap-2 rounded-lg bg-white px-3.5 py-2.5 text-xs font-bold text-hutan transition-transform hover:-translate-y-0.5">
+                <Link href={currentSlide.link} className="mt-3.5 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-xs font-bold text-hutan shadow-lg transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
                   Lihat katalog <Icon name="arrowRight" size={13} />
                 </Link>
               )}
             </div>
-
-            {total > 1 && (
-              <div className="absolute bottom-6 right-5 z-20 flex items-center gap-2 sm:right-6">
-                <button type="button" onClick={() => moveSlide(-1)} aria-label="Banner sebelumnya" className="grid size-8 place-items-center rounded-full border border-white/30 bg-hutan-dark/50 text-white backdrop-blur-sm hover:bg-white hover:text-hutan"><Icon name="chevronLeft" size={13} /></button>
-                <span className="text-[10px] font-bold tracking-widest text-white/80">{currentIndex + 1}/{total}</span>
-                <button type="button" onClick={() => moveSlide(1)} aria-label="Banner berikutnya" className="grid size-8 place-items-center rounded-full border border-white/30 bg-hutan-dark/50 text-white backdrop-blur-sm hover:bg-white hover:text-hutan"><Icon name="chevronRight" size={13} /></button>
-              </div>
-            )}
-          </div>
-        ) : (
-          <div className="absolute inset-0 bg-hutan-dark">
-            {featuredVideo ? (
-              <VideoEmbed url={featuredVideo} title="Video profil UMKM Kemayoran" className="h-full w-full rounded-none border-0 [&>iframe]:h-full [&>iframe]:object-cover" />
-            ) : (
-              <video ref={videoRef} autoPlay muted={isVideoMuted} loop playsInline preload="none" poster="/image-header/1.webp" className="absolute inset-0 h-full w-full object-cover" aria-label="Video profil UMKM Kemayoran"><source src="/hero-video.mp4" type="video/mp4" /></video>
-            )}
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-hutan-dark/90 via-transparent to-hutan-dark/10" />
-            <div className="absolute inset-x-4 bottom-5 z-20 flex items-end justify-between sm:inset-x-6">
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-forest-bright">Profil usaha lokal</p>
-                <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">Geliat warga Kemayoran</h2>
-              </div>
-              {!featuredVideo && <div className="flex gap-2"><button type="button" onClick={toggleVideoPlay} aria-label={isVideoPlaying ? "Jeda video" : "Putar video"} className="grid size-9 place-items-center rounded-full border border-white/30 bg-hutan-dark/50 text-white backdrop-blur-sm hover:bg-white hover:text-hutan"><Icon name={isVideoPlaying ? "pause" : "play"} size={13} /></button><button type="button" onClick={toggleVideoMute} aria-label={isVideoMuted ? "Aktifkan suara" : "Matikan suara"} className="grid size-9 place-items-center rounded-full border border-white/30 bg-hutan-dark/50 text-white backdrop-blur-sm hover:bg-white hover:text-hutan"><Icon name={isVideoMuted ? "volumeOff" : "volumeOn"} size={14} /></button></div>}
+          ) : (
+            <div className="min-w-0">
+              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-forest-bright">Profil usaha lokal</p>
+              <h2 className="mt-1.5 text-[1.35rem] font-extrabold leading-[1.15] tracking-tight text-white sm:text-3xl">Geliat warga Kemayoran</h2>
+              <p className="mt-1.5 text-[11px] font-medium text-white/70">
+                {featuredVideo ? "Video dari pelaku UMKM" : isVideoMuted ? "Berputar tanpa suara" : "Suara aktif"}
+              </p>
             </div>
+          )}
+
+          {mode === "banner" && total > 1 && (
+            <div className="flex shrink-0 items-center gap-2 pb-0.5">
+              <button type="button" onClick={() => moveSlide(-1)} aria-label="Banner sebelumnya" className={controlButton}><Icon name="chevronLeft" size={14} /></button>
+              <button type="button" onClick={() => moveSlide(1)} aria-label="Banner berikutnya" className={controlButton}><Icon name="chevronRight" size={14} /></button>
+            </div>
+          )}
+          {mode === "video" && !featuredVideo && (
+            <div className="flex shrink-0 gap-2 pb-0.5">
+              <button type="button" onClick={toggleVideoPlay} aria-label={isVideoPlaying ? "Jeda video" : "Putar video"} className={controlButton}><Icon name={isVideoPlaying ? "pause" : "play"} size={13} /></button>
+              <button type="button" onClick={toggleVideoMute} aria-label={isVideoMuted ? "Aktifkan suara" : "Matikan suara"} className={controlButton}><Icon name={isVideoMuted ? "volumeOff" : "volumeOn"} size={14} /></button>
+            </div>
+          )}
+        </div>
+
+        {mode === "banner" && total > 1 && (
+          <div className="absolute inset-x-4 bottom-2.5 z-30 flex gap-1.5 sm:inset-x-6" aria-hidden="true">
+            {slides.map((slide, index) => (
+              <span key={slide.id} className={`h-[3px] flex-1 rounded-full transition-colors duration-500 ${index === currentIndex ? "bg-forest-bright" : "bg-white/30"}`} />
+            ))}
           </div>
         )}
-      </div>
-
-      <div className="flex items-center justify-between border-t border-white/10 bg-hutan px-4 py-3 text-[10px] font-semibold text-white/60 sm:px-5">
-        <span>{mode === "banner" ? "Temukan pilihan warga" : "Autoplay tanpa suara"}</span>
-        <span className="flex items-center gap-1.5 text-forest-bright"><Icon name="check" size={11} /> Terverifikasi lokal</span>
       </div>
     </div>
   );

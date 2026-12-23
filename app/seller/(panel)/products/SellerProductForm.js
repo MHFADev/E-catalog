@@ -55,7 +55,7 @@ export default function SellerProductForm({ categories, initial = null, sellerId
         <input
           name="priceUnit"
           defaultValue={initial?.priceUnit ?? ""}
-          placeholder="Satuan harga (cth. per porsi, Rp12.000 â€“ Rp42.000)"
+          placeholder="Satuan harga (cth. per porsi, Rp12.000 – Rp42.000)"
           className={inputClass}
         />
         <input

@@ -70,8 +70,8 @@ export default function AboutPage() {
               lengkap.
             </li>
             <li>
-              <strong>Hubungi</strong> penjual langsung via WhatsApp dengan satu
-              klik.
+              <strong>Beli</strong> melalui tombol Beli Sekarang (masuk dengan
+              akun pembeli), atau hubungi penjual langsung via WhatsApp.
             </li>
             <li>
               <strong>Transaksi</strong> dilakukan langsung antara pembeli dan
@@ -85,8 +85,44 @@ export default function AboutPage() {
             Untuk UMKM
           </h2>
           <p className="text-base leading-relaxed text-cool-gray">
-            Ingin produk UMKM Anda tampil di katalog ini? Cukup klik tombol <strong>Gabung</strong> di pojok kanan atas untuk mendaftarkan produk Anda. Syarat: memiliki nomor WhatsApp aktif dan produk fisik yang siap dipasarkan.
+            Ingin produk UMKM Anda tampil di katalog ini? Buka halaman <Link href="/gabung" className="font-semibold text-forest hover:underline">Gabung</Link> untuk mendaftarkan usaha dan produk Anda. Syarat: memiliki nomor WhatsApp aktif dan produk fisik yang siap dipasarkan.
           </p>
+        </section>
+
+        <section id="cara-belanja" className="scroll-mt-24">
+          <h2 className="text-2xl font-semibold tracking-tight mb-4">
+            Cara Belanja
+          </h2>
+          <ol className="pl-5 flex flex-col gap-4 text-base leading-relaxed text-cool-gray list-decimal">
+            <li>Cari produk di <Link href="/catalog" className="font-semibold text-forest hover:underline">katalog</Link> atau lewat kolom pencarian di beranda.</li>
+            <li>Buka detail produk, lalu klik <strong>Beli Sekarang</strong>.</li>
+            <li>Masuk dengan akun pembeli bila diminta, isi data pesanan, lalu selesaikan checkout.</li>
+            <li>Konfirmasi pembayaran dan pengiriman langsung dengan penjual melalui WhatsApp.</li>
+          </ol>
+        </section>
+
+        <section id="faq" className="scroll-mt-24">
+          <h2 className="text-2xl font-semibold tracking-tight mb-4">
+            FAQ &amp; Bantuan
+          </h2>
+          <div className="flex flex-col gap-5 text-base leading-relaxed text-cool-gray">
+            <div>
+              <h3 className="font-semibold text-noir">Apakah belanja di sini gratis?</h3>
+              <p>Menjelajahi katalog gratis. Harga produk dan ongkos kirim dibayar langsung ke penjual sesuai kesepakatan.</p>
+            </div>
+            <div>
+              <h3 className="font-semibold text-noir">Kenapa harus masuk untuk checkout?</h3>
+              <p>Akun pembeli membuat pesanan dan ulasan Anda tercatat, dan penjual tahu siapa yang memesan.</p>
+            </div>
+            <div>
+              <h3 className="font-semibold text-noir">Bagaimana cara mendaftarkan usaha saya?</h3>
+              <p>Buka halaman <Link href="/gabung" className="font-semibold text-forest hover:underline">Gabung</Link>, isi data usaha dan nomor WhatsApp aktif, lalu tunggu verifikasi pengelola.</p>
+            </div>
+            <div>
+              <h3 className="font-semibold text-noir">Kemayoran yang mana ini?</h3>
+              <p>Kemayoran di Ciangsana, Kecamatan Gunung Putri, Kabupaten Bogor — bukan Kemayoran, Jakarta Pusat.</p>
+            </div>
+          </div>
         </section>
       </div>
     </div>

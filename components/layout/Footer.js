@@ -192,9 +192,9 @@ export default function Footer() {
           <div className="hidden lg:block lg:col-span-3">
             <FooterHeading>Bantuan</FooterHeading>
             <div className="flex flex-col gap-2.5">
-              <FooterLink href="/about">FAQ &amp; Bantuan</FooterLink>
+              <FooterLink href="/about#faq">FAQ &amp; Bantuan</FooterLink>
               <FooterLink href="/gabung">Cara Menjadi Mitra</FooterLink>
-              <FooterLink href="/catalog">Cara Belanja</FooterLink>
+              <FooterLink href="/about#cara-belanja">Cara Belanja</FooterLink>
               <FooterLink href="/artikel">Panduan &amp; Berita</FooterLink>
               <button
                 type="button"
@@ -252,9 +252,9 @@ export default function Footer() {
             open={openSection === "bantuan"}
             onToggle={() => toggle("bantuan")}
           >
-            <FooterLink href="/about">FAQ &amp; Bantuan</FooterLink>
+            <FooterLink href="/about#faq">FAQ &amp; Bantuan</FooterLink>
             <FooterLink href="/gabung">Cara Menjadi Mitra</FooterLink>
-            <FooterLink href="/catalog">Cara Belanja</FooterLink>
+            <FooterLink href="/about#cara-belanja">Cara Belanja</FooterLink>
             <FooterLink href="/artikel">Panduan &amp; Berita</FooterLink>
             <button
               type="button"

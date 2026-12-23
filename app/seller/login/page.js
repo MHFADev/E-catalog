@@ -166,7 +166,7 @@ export default function SellerLoginPage() {
               type="text"
               value={identifier}
               onChange={(event) => setIdentifier(event.target.value)}
-              placeholder="Nomor telepon atau email (opsional)"
+              placeholder="Nomor telepon atau email"
               inputMode={isPhone ? "tel" : "email"}
               autoComplete="username"
               required
