@@ -33,7 +33,8 @@ export default function HeroWallpaper({ items = [] }) {
       </div>
       {/* Lapisan penenang: konten di atasnya harus tetap terbaca jelas */}
       <div className="absolute inset-0 bg-gradient-to-b from-[#fbfaf6]/62 via-[#f7f5ed]/48 to-[#f7f5ed]/88" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_65%_at_30%_45%,rgba(251,250,246,0.55),transparent_70%)]" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#fbfaf6]/86 via-[#f7f5ed]/45 to-transparent" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_65%_at_30%_45%,rgba(251,250,246,0.5),transparent_70%)]" />
     </div>
   );
 }

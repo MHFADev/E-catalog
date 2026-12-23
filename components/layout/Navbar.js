@@ -17,6 +17,7 @@ export default function Navbar() {
   const [mobileProfileOpen, setMobileProfileOpen] = useState(false);
   const [term, setTerm] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const router = useRouter();
   const pathname = usePathname();
   const { user } = useUser();
@@ -30,6 +31,15 @@ export default function Navbar() {
   const inputRef = useRef(null);
   const profileRef = useRef(null);
   const searchRef = useRef(null);
+
+  // Di beranda, search hero adalah satu-satunya kolom pencarian di layar
+  // pertama. Search navbar baru muncul setelah pengguna scroll melewati hero.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 420);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     setMenuOpen(false);
@@ -105,7 +115,8 @@ export default function Navbar() {
           {/* Search bar (desktop) */}
           <form
             onSubmit={submitSearch}
-            className="relative hidden lg:flex flex-1 max-w-xl items-center gap-2 pl-4 pr-1.5 h-11 bg-white/80 border border-forest/15 rounded-xl focus-within:border-laut/50 focus-within:bg-white focus-within:ring-4 focus-within:ring-laut/10 transition-all"
+            className={`relative hidden lg:flex flex-1 max-w-xl items-center gap-2 pl-4 pr-1.5 h-11 bg-white/80 border border-forest/15 rounded-xl focus-within:border-forest/50 focus-within:bg-white focus-within:ring-4 focus-within:ring-forest/10 transition-all duration-300 ${pathname === "/" && !scrolled ? "pointer-events-none -translate-y-1 opacity-0" : "opacity-100"}`}
+            aria-hidden={pathname === "/" && !scrolled}
           >
             <Icon name="search" size={16} className="text-muted" />
             <input
@@ -119,7 +130,7 @@ export default function Navbar() {
             />
             <button
               type="submit"
-              className="shrink-0 flex items-center gap-1 px-4 h-8 text-sm font-bold text-white bg-laut hover:bg-laut-deep rounded-lg transition-colors"
+              className="shrink-0 flex items-center gap-1 px-4 h-8 text-sm font-bold text-white bg-hutan hover:bg-forest rounded-lg transition-colors"
             >
               <Icon name="search" size={13} /> Cari
             </button>
@@ -231,7 +242,7 @@ export default function Navbar() {
                 href="/login"
                 className="flex items-center gap-1.5 px-3 py-2 text-sm font-semibold text-noir-soft hover:bg-cream rounded-full transition-colors"
               >
-                <Icon name="user" size={15} /> Masuk
+                <Icon name="user" size={15} className="text-forest" /> Masuk
               </Link>
             )}
           </div>
@@ -253,7 +264,7 @@ export default function Navbar() {
         {/* Search bar (mobile) */}
         <form
           onSubmit={submitSearch}
-          className="relative lg:hidden flex items-center gap-2 pl-4 pr-1.5 h-11 mb-3 bg-white/80 border border-forest/15 rounded-xl focus-within:border-laut/50 focus-within:bg-white focus-within:ring-4 focus-within:ring-laut/10 transition-all"
+          className={`relative lg:hidden items-center gap-2 pl-4 pr-1.5 h-11 mb-3 bg-white/80 border border-forest/15 rounded-xl focus-within:border-forest/50 focus-within:bg-white focus-within:ring-4 focus-within:ring-forest/10 transition-all ${pathname === "/" && !scrolled ? "hidden" : "flex"}`}
         >
           <Icon name="search" size={16} className="text-muted" />
           <input
@@ -266,7 +277,7 @@ export default function Navbar() {
           />
           <button
             type="submit"
-            className="shrink-0 flex items-center gap-1 px-4 h-8 text-sm font-bold text-white bg-laut hover:bg-laut-deep rounded-lg transition-colors"
+            className="shrink-0 flex items-center gap-1 px-4 h-8 text-sm font-bold text-white bg-hutan hover:bg-forest rounded-lg transition-colors"
           >
             <Icon name="search" size={13} /> Cari
           </button>

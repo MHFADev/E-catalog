@@ -125,13 +125,13 @@ export default async function HomePage() {
         <div className="relative z-10 mx-auto max-w-7xl px-4 py-9 sm:py-12 md:px-6 lg:py-14">
           <div className="grid items-center gap-9 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12 xl:gap-16">
             <div className="min-w-0">
-              <p className="section-kicker">Katalog resmi UMKM Kemayoran</p>
+              <p className="section-kicker">Katalog produk warga Ciangsana, Bogor</p>
 
-              <h1 className="mt-4 max-w-2xl text-3xl font-extrabold leading-[1.08] tracking-[-0.04em] text-hutan sm:text-4xl md:text-5xl lg:text-[3.35rem]">
+              <h1 className="mt-4 max-w-2xl text-3xl font-extrabold leading-[1.12] tracking-[-0.04em] text-hutan sm:text-4xl md:text-5xl lg:text-[3.35rem]">
                 Produk dan karya pilihan <span className="text-forest">warga Kemayoran.</span>
               </h1>
 
-              <p className="mt-4 max-w-lg text-base leading-relaxed text-cool-gray sm:text-lg">
+              <p className="mt-4 max-w-lg text-base leading-relaxed text-noir-soft sm:text-lg">
                 Cari kuliner, kerajinan, fesyen, dan kebutuhan harian dari usaha lokal terverifikasi.
               </p>
 
@@ -139,13 +139,13 @@ export default async function HomePage() {
               <HeroSearch />
 
               {/* Popular tags shortcut */}
-              <div className="mt-3 flex flex-wrap items-center gap-1.5 text-xs text-warm-gray">
+              <div className="mt-3.5 flex max-w-xl flex-wrap items-center gap-2 text-[13px] text-warm-gray">
                 <span className="mr-0.5 font-semibold text-noir-soft">Coba cari:</span>
                 {["Ayam Geprek", "Seblak", "Nasi", "Kue", "Minuman"].map((tag) => (
                   <Link
                     key={tag}
                     href={`/catalog?search=${encodeURIComponent(tag.toLowerCase())}`}
-                    className="rounded-lg border border-hutan/10 bg-white/80 px-2.5 py-1 font-medium text-noir-soft transition-colors hover:border-forest/30 hover:bg-forest/5 hover:text-forest"
+                    className="rounded-full border border-hutan/15 bg-white/85 px-3.5 py-2 font-medium text-noir-soft shadow-sm transition-colors hover:border-forest/40 hover:bg-forest/5 hover:text-forest"
                   >
                     {tag}
                   </Link>
@@ -153,7 +153,7 @@ export default async function HomePage() {
               </div>
 
               {/* Trust badges strip */}
-              <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-hutan/10 pt-4 text-xs text-noir-soft sm:text-sm">
+              <div className="mt-7 flex w-fit max-w-full flex-wrap items-center gap-x-5 gap-y-2 rounded-2xl border border-hutan/10 bg-white/70 px-4 py-3 text-xs text-noir-soft shadow-sm backdrop-blur-md sm:text-sm">
                 <div className="flex items-center gap-2">
                   <span className="flex size-5 items-center justify-center rounded-full bg-forest/10 text-forest">
                     <Icon name="check" size={11} />
@@ -179,6 +179,13 @@ export default async function HomePage() {
             <div className="min-w-0">
               <HeroShowcase
                 banners={banners}
+                fallbackTitle={(() => {
+                  const counts = categories
+                    .map((cat) => ({ name: cat.name, total: productsData.filter((p) => p.categoryId === cat.id).length }))
+                    .filter((cat) => cat.total > 0)
+                    .sort((a, b) => b.total - a.total);
+                  return counts[0] ? `${counts[0].total} ${counts[0].name.toLowerCase()} dari warga` : "";
+                })()}
                 sellerVideos={sellersData.filter((seller) => seller.videoUrl).slice(0, 4)}
               />
             </div>

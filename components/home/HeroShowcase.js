@@ -26,16 +26,21 @@ const MODES = [
   { id: "video", label: "Video" },
 ];
 
-export default function HeroShowcase({ banners = [], sellerVideos = [] }) {
+const fixBrandCaps = (text = "") => text.replace(/\bumkm\b/gi, "UMKM");
+const isGenericBrandTitle = (text = "") => /^umkm kemayoran$/i.test(text.trim());
+
+export default function HeroShowcase({ banners = [], sellerVideos = [], fallbackTitle = "" }) {
   const slides = useMemo(() => banners?.length
     ? banners.map((banner, index) => ({
         id: banner.id || `banner-${index}`,
         imageUrl: banner.imageUrl,
-        title: banner.title || "Promo dan agenda UMKM Kemayoran",
+        title: isGenericBrandTitle(banner.title) && fallbackTitle
+          ? fallbackTitle
+          : fixBrandCaps(banner.title || "Promo dan agenda warga"),
         subtitle: "Pilihan minggu ini",
         link: banner.link || null,
       }))
-    : DEFAULT_SLIDES, [banners]);
+    : DEFAULT_SLIDES, [banners, fallbackTitle]);
 
   const [mode, setMode] = useState("banner");
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -106,7 +111,7 @@ export default function HeroShowcase({ banners = [], sellerVideos = [] }) {
               <Image src={slide.imageUrl} alt={slide.title} fill priority={index === 0} sizes="(max-width: 1024px) 100vw, 50vw" className="hero-cinematic-image object-cover" />
             </div>
           ))}
-          <div className="absolute inset-0 z-10 bg-gradient-to-t from-hutan-dark/90 via-hutan-dark/10 to-hutan-dark/25" />
+          <div className="absolute inset-0 z-10 bg-gradient-to-t from-black/80 via-black/25 to-black/20" />
         </div>
 
         <div
@@ -120,12 +125,11 @@ export default function HeroShowcase({ banners = [], sellerVideos = [] }) {
           ) : (
             <video ref={videoRef} autoPlay muted={isVideoMuted} loop playsInline preload="none" poster="/image-header/1.webp" className="absolute inset-0 h-full w-full object-cover" aria-label="Video profil UMKM Kemayoran"><source src="/hero-video.mp4" type="video/mp4" /></video>
           ))}
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-hutan-dark/90 via-transparent to-hutan-dark/25" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20" />
         </div>
 
         <div className="absolute inset-x-4 top-4 z-30 flex items-center justify-between gap-3 sm:inset-x-5 sm:top-5">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-hutan-dark/45 py-1.5 pl-3 pr-3.5 text-[10px] font-bold uppercase tracking-[0.16em] text-white/90 backdrop-blur-md sm:text-[11px]">
-            <span className="size-1.5 rounded-full bg-forest-bright" aria-hidden="true" />
+          <span className="inline-flex items-center rounded-full border border-white/15 bg-black/25 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/85 backdrop-blur-md sm:text-[11px]">
             {mode === "banner" ? "Info & promo" : "Video UMKM"}
           </span>
           <div role="tablist" aria-label="Pilih tampilan etalase" className="flex items-center gap-0.5 rounded-full border border-white/20 bg-hutan-dark/45 p-1 backdrop-blur-md">
