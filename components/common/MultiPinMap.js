@@ -60,6 +60,12 @@ export default function MultiPinMap({ markers, center, zoom = 13 }) {
         attribution: '&copy; <a href="https://openstreetmap.org/copyright">OSM</a>',
         maxZoom: 19,
       }).addTo(map)
+      // Kontainer bisa masih 0px saat Leaflet init (lazy viewport):
+      // paksa hitung ulang ukuran + kunci view ke wilayah layanan.
+      requestAnimationFrame(() => {
+        map.invalidateSize()
+        map.setView(center, zoom)
+      })
       const valid = (markers || []).filter(
         (m) => Number.isFinite(m.lat) && Number.isFinite(m.lng),
       )
@@ -76,7 +82,7 @@ export default function MultiPinMap({ markers, center, zoom = 13 }) {
         L.marker(center)
           .addTo(map)
           .bindPopup('Kemayoran, Ciangsana, Gunung Putri, Bogor')
-        L.circle(center, { radius: 1600, color: '#2e7d4f', weight: 1.5, fillOpacity: 0.08 }).addTo(map)
+        L.circle(center, { radius: 2200, color: '#2e7d4f', weight: 1.5, fillOpacity: 0.08 }).addTo(map)
       }
     }).catch(console.error)
 
